@@ -1,0 +1,176 @@
+.page {
+	min-height: 100dvh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px 16px;
+	background:
+		radial-gradient(
+			circle at top,
+			rgba(196, 138, 0, 0.1),
+			transparent 34%
+		),
+		#f8f8f6;
+}
+
+.card {
+	width: 100%;
+	max-width: 420px;
+	padding: 34px 24px 26px;
+	border: 1px solid #ece7da;
+	border-radius: 20px;
+	background: #ffffff;
+	box-shadow:
+		0 16px 40px rgba(0, 0, 0, 0.06),
+		0 2px 8px rgba(0, 0, 0, 0.03);
+	text-align: center;
+}
+
+.successIcon {
+	width: 68px;
+	height: 68px;
+	margin: 0 auto 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: #fff8e5;
+	border: 1px solid #ead08a;
+	color: #b47d00;
+}
+
+.successLabel {
+	margin: 0 0 20px;
+	color: #76622b;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+
+.title {
+	margin: 0 0 10px;
+	color: #444;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.studentIdBox {
+	display: flex;
+	justify-content: center;
+	margin-bottom: 18px;
+}
+
+.studentId {
+	display: inline-block;
+	padding: 11px 18px;
+	border-radius: 10px;
+	background: #fff9e8;
+	border: 1px solid #e5c362;
+	color: #9f6d00;
+	font-size: clamp(28px, 8vw, 38px);
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: 0.04em;
+	word-break: break-word;
+}
+
+.batchSection {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5px;
+	margin-bottom: 20px;
+}
+
+.batchLabel {
+	color: #999;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.batchName {
+	color: #555;
+    font-size: 14px;
+    font-weight: 600;
+	line-height: 1.45;
+}
+
+.divider {
+	width: 100%;
+	height: 1px;
+	margin: 3px 0 18px;
+	background: #efefef;
+}
+
+.notice {
+	margin: 0 auto 22px;
+	max-width: 330px;
+	color: #555;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.75;
+}
+
+.confirmButton {
+	width: 100%;
+	min-height: 48px;
+	padding: 11px 18px;
+	border: 1px solid #b98200;
+	border-radius: 10px;
+	background: #c48a00;
+	color: #ffffff;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		transform 0.15s ease,
+		box-shadow 0.2s ease;
+}
+
+.confirmButton:hover {
+	background: #ad7900;
+	border-color: #ad7900;
+	box-shadow: 0 6px 16px rgba(196, 138, 0, 0.2);
+	transform: translateY(-1px);
+}
+
+.confirmButton:active {
+	transform: translateY(0);
+	box-shadow: none;
+}
+
+.confirmButton:focus-visible {
+	outline: 3px solid rgba(196, 138, 0, 0.25);
+	outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+	.page {
+		align-items: flex-start;
+		padding: 56px 14px 24px;
+	}
+
+	.card {
+		padding: 30px 18px 22px;
+		border-radius: 16px;
+	}
+
+	.successIcon {
+		width: 60px;
+		height: 60px;
+	}
+
+	.studentId {
+		font-size: 30px;
+		padding: 10px 14px;
+	}
+
+	.notice {
+		font-size: 12.5px;
+	}
+} 

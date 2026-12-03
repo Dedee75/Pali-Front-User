@@ -2,18 +2,15 @@
 
 'use client';
 
-import { authClientHeaders } from '@/lib/auth-client';
-
 import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
-import { showMessage } from '../../lib/dialog';
 import styles from './register.module.css';
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
-const MAX_IMAGE_SIZE = 15 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 6 * 1024 * 1024;
 
 type FormState = {
 	name: string;
@@ -137,7 +134,7 @@ export default function RegisterPage() {
 		if (file.size > MAX_IMAGE_SIZE) {
 			setErrors((current) => ({
 				...current,
-				file: 'Photo must be 15 MB or smaller.',
+				file: 'Photo must be 6 MB or smaller.',
 			}));
 
 			event.target.value = '';
@@ -222,7 +219,7 @@ export default function RegisterPage() {
 		if (!form.file) {
 			nextErrors.file = 'Please choose a photo.';
 		} else if (form.file.size > MAX_IMAGE_SIZE) {
-			nextErrors.file = 'Photo must be 15 MB or smaller.';
+			nextErrors.file = 'Photo must be 6 MB or smaller.';
 		}
 
 		setErrors(nextErrors);
@@ -278,13 +275,11 @@ export default function RegisterPage() {
 
 			const response = await fetch(`${API_URL}/student-auth/register`, {
 				method: 'POST',
-				headers: authClientHeaders(),
 
 				/*
-				 * Do NOT manually set:
-				 * Content-Type: multipart/form-data
-				 *
-				 * The browser adds the correct boundary.
+				 * IMPORTANT:
+				 * Do NOT set Content-Type manually.
+				 * The browser creates the correct multipart/form-data boundary.
 				 */
 				body: requestBody,
 			});
@@ -292,8 +287,13 @@ export default function RegisterPage() {
 			const result = await response.json().catch(() => null);
 
 			if (!response.ok) {
+				console.error('Student registration failed:', {
+					status: response.status,
+					result,
+				});
+
 				if (response.status === 413) {
-					throw new Error('Photo is too large. Maximum allowed size is 15 MB.');
+					throw new Error('Photo is too large. Maximum allowed size is 6 MB.');
 				}
 
 				throw new Error(getErrorMessage(result));
@@ -305,11 +305,17 @@ export default function RegisterPage() {
 				throw new Error('Student ID was not returned by the server.');
 			}
 
+			const batchName =
+				result?.student?.batch?.name ??
+				result?.batch?.name ??
+				(result?.student?.batchId
+					? `Batch ${result.student.batchId}`
+					: '');
+
 			localStorage.setItem('registeredStudentCode', studentCode);
+			localStorage.setItem('registeredBatchName', batchName);
 
-			await showMessage(`Register Success\nYour Student ID is ${studentCode}\nPlease keep this ID for login.`);
-
-			router.replace('/');
+			router.replace('/register-success');
 		} catch (error) {
 			setErrors({
 				submit: error instanceof Error ? error.message : 'Registration failed.',
@@ -447,7 +453,7 @@ export default function RegisterPage() {
 
 				<small className={styles.errorText}>{errors.address}</small>
 
-				<label className={styles.label}>(၆) ဓာတ်ပုံထည့်ရန် (Maximum 15 MB)</label>
+				<label className={styles.label}>(၆) ဓာတ်ပုံထည့်ရန် (Maximum 6 MB)</label>
 
 				<input
 					type='file'
